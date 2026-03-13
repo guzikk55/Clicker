@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Clicker Pro</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="app-box">
+        <h3>Witaj, <%= user.username %>!</h3>
+        <div class="info-panel">
+            <h1 id="totalPoints">0</h1>
+            <div style="display: flex; justify-content: space-around; font-size: 0.9em;">
+                <span>Siła: <b id="power">0</b></span>
+                <span>Auto: <b id="autoVal">0</b>/s</span>
+            </div>
+        </div>
+        <button onclick="handleManualClick()" class="main-btn clicker-area">KLIKAJ</button>
+        <div class="upgrades">
+            <button onclick="upgrade('click')">Ulepsz Klik (10)</button>
+            <button onclick="upgrade('auto')">Auto-klik (50)</button>
+        </div>
+        <small id="status" style="color: #4ade80;"></small><br>
+        <a href="/logout" onclick="localStorage.clear()" class="exit-link">Wyloguj</a>
+    </div>
+
+    <script>
+        let score = Number(localStorage.getItem('pts')) || Number("<%= user.points %>");
+        let power = Number(localStorage.getItem('pwr')) || Number("<%= user.clickValue %>");
+        let auto = Number(localStorage.getItem('aps')) || Number("<%= user.autoClickPerSecond %>");
+
+        function refreshDisplay() {
+            const pts = Math.floor(score);
+            document.getElementById('totalPoints').innerText = pts;
+            document.getElementById('power').innerText = power;
+            document.getElementById('autoVal').innerText = auto;
+
+            localStorage.setItem('pts', score);
+            localStorage.setItem('pwr', power);
+            localStorage.setItem('aps', auto);
+        }
+
+        async function sendDataToServer() {
+            try {
+                await fetch('/save', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ points: score, clickValue: power, autoClickPerSecond: auto })
+                });
+            } catch (e) {}
+        }
+
+        function handleManualClick() {
+            score += power;
+            refreshDisplay();
+
+        }
+
+        function upgrade(what) {
+            if (what === 'click' && score >= 10) { 
+                score -= 10; 
+                power++; 
+            }
+            else if (what === 'auto' && score >= 50) { 
+                score -= 50; 
+                auto++; 
+            }
+            refreshDisplay();
+            sendDataToServer(); 
+        }
+
+        refreshDisplay();
+
+        setInterval(() => {
+            if (auto > 0) {
+                score += auto;
+                refreshDisplay();
+            }
+        }, 1000);
+
+        setInterval(sendDataToServer, 2000);
+
+        window.onbeforeunload = () => {
+            sendDataToServer();
+        };
+    </script>
+</body>
+</html>

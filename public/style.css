@@ -1,0 +1,12 @@
+body { font-family: 'Segoe UI', sans-serif; background-color: #1a1a2e; color: #fff; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+.app-box { background: #16213e; padding: 30px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center; width: 380px; border: 1px solid #0f3460; }
+input { display: block; width: 100%; margin: 12px 0; padding: 14px; box-sizing: border-box; border: none; border-radius: 8px; background: #0f3460; color: white; }
+.main-btn { cursor: pointer; display: block; width: 100%; padding: 15px; margin: 10px 0; border: none; border-radius: 10px; font-weight: bold; transition: 0.3s; }
+.primary { background: #e94560; color: white; }
+.clicker-area { background: #533483; height: 120px; font-size: 28px; margin-top: 20px; cursor: pointer; color: white; border-radius: 15px; border-bottom: 5px solid #2b124c; }
+.clicker-area:active { transform: translateY(3px); border-bottom-width: 2px; }
+.upgrades { display: grid; gap: 10px; margin: 20px 0; }
+.upgrades button { background: #0f3460; color: #00d2ff; border: 1px solid #00d2ff; padding: 10px; border-radius: 5px; cursor: pointer; }
+.info-panel { background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; margin-bottom: 20px; }
+.error-msg { color: #ff4d4d; font-size: 13px; }
+.exit-link { color: #999; text-decoration: none; font-size: 14px; margin-top: 15px; display: inline-block; }

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Zaloguj</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="app-box">
+        <h2>Logowanie</h2>
+        <form action="/login" method="POST">
+            <input type="text" name="username" placeholder="Login" required>
+            <input type="password" name="password" placeholder="Hasło" required>
+            <button type="submit" class="main-btn primary">Wejdź</button>
+        </form>
+        <% if(error) { %> <p class="error-msg"><%= error %></p> <% } %>
+        <a href="/register" class="exit-link">Stwórz konto</a>
+    </div>
+</body>
+</html>

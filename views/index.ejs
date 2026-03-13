@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clicker</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="app-box">
+        <h1>Clicker Game</h1>
+        <% if (user) { %>
+            <a href="/game" class="main-btn primary" style="text-decoration:none">Powrót do gry</a>
+        <% } else { %>
+            <a href="/login" class="main-btn primary" style="text-decoration:none">Zaloguj się</a>
+            <a href="/register" class="exit-link">Załóż nowe konto</a>
+        <% } %>
+    </div>
+</body>
+</html>
